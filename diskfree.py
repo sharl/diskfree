@@ -145,7 +145,7 @@ class DiskFree:
 
     def monitor(self):
         while not self.stop_event.is_set():
-            begin = time.time()
+            begin = time.perf_counter()
 
             self.drives.update()
 
@@ -176,7 +176,7 @@ class DiskFree:
 
             self.app.update_menu()
 
-            elapsed = time.time() - begin
+            elapsed = time.perf_counter() - begin
             sleep_time = max(0, INTERVAL - elapsed)
             if self.stop_event.wait(sleep_time):
                 break
