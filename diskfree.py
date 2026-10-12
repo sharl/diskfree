@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from dataclasses import asdict, dataclass
 import ctypes
+import os
 import threading
 import time
 
@@ -60,12 +61,18 @@ class Drive:
         self.drive = drive
 
         image = Image.new('RGB', (1, 1))
-        self.app = Icon(name=self.drive, title=self.drive, icon=image)
+        menu = Menu(
+            MenuItem(f'{TITLE} {getVersion()}', self.open, default=True),
+        )
+        self.app = Icon(name=self.drive, title=self.drive, icon=image, menu=menu)
         # print('init', self.drive)
 
     def update(self, title, image):
         self.app.title = title
         self.app.icon = image
+
+    def open(self):
+        os.startfile(self.drive)
 
     def stopApp(self):
         self.app.stop()
