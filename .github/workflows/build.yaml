@@ -19,7 +19,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: 3.12
+          python-version: 3.14
 
       - name: Clone PyInstaller, Build Bootloader and Install
         shell: cmd
@@ -45,6 +45,7 @@ jobs:
           pyinstaller "${env:APP_NAME}.py" `
             "--onefile" `
             "--noconsole" `
+            "--optimize=2" `
             "--icon=Assets/sample.ico" `
             "--exclude-module=PIL._avif" `
             "--exclude-module=PIL._webp" `
